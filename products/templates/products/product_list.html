@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Productos</title>
+</head>
+<body>
+
+    <h1>Lista de Productos</h1>
+
+<p>
+    <a href="{% url 'cart_detail' %}">🛒 Ver carrito</a>
+</p>
+
+<a href="{% url 'product_create' %}">Crear nuevo producto</a>
+
+<hr>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+
+    <hr>
+
+    <table border="1">
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Categoría</th>
+            <th>Acciones</th>
+        </tr>
+
+        {% for producto in productos %}
+        <tr>
+            <td>{{ producto.nombre }}</td>
+            <td>{{ producto.descripcion }}</td>
+            <td>{{ producto.precio }}</td>
+            <td>{{ producto.stock }}</td>
+            <td>{{ producto.categoria }}</td>
+            <td>
+                <a href="{% url 'product_edit' producto.id %}">Editar</a> |
+                <a href="{% url 'product_delete' producto.id %}">Eliminar</a>
+                  <a href="{% url 'add_to_cart' producto.id %}">Agregar al carrito</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No hay productos registrados.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

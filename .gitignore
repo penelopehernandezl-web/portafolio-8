@@ -1,0 +1,25 @@
+# Python
+_pycache_/
+*.py[cod]
+*.sqlite3
+
+# Entorno virtual
+venv/
+env/
+.env/
+
+# Django
+*.log
+db.sqlite3
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Migraciones (opcional si trabajas en equipo)
+# /migrations/.py
+# !*/migrations/_init_.py
+
+# IDEs
+.vscode/
+.idea/
